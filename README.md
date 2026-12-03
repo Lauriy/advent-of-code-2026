@@ -21,6 +21,7 @@ uv run pytest
 ```shell
 ruff check --fix --unsafe-fixes .
 ruff format .
+ty check
 ```
 
 # Previous years

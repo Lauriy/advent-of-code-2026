@@ -15,6 +15,7 @@ Advent of Code 2026 solutions: Python 3.15, uv, pytest, ruff (`select = ["ALL"]`
 uv run pytest                      # all days; prints the answers
 uv run pytest tests/test_day_1.py  # one day
 uv run ruff check --fix . && uv run ruff format .
+uv run ty check                    # types; run before reporting, ruff does not check them
 ```
 
 ## Fetching puzzles
@@ -38,7 +39,9 @@ curl -sS -A "aoc-puzzle-fetch-cli" --cookie "session=$AOC_SESSION" \
 3. Once the user confirms, re-fetch the page for part 2 (a second `<article>`) and repeat.
 4. Add a real-input test only once its answer exists; no commented-out tests
    (ruff ERA001 rejects them).
-5. Commit only when asked. One commit per day: `Solve day N`.
+5. Before committing day N, set `version` in `pyproject.toml` to `0.0.N` and run
+   `uv lock` so `uv.lock` matches.
+6. Commit only when asked. One commit per day: `Solve day N`.
 
 When an answer depends on a ranking or cutoff, check the real input for ties before
 reporting it.
