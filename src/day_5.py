@@ -27,7 +27,7 @@ def parse_button(label: str) -> Button:
 
 
 def read_input(filename: str) -> list[Button]:
-    labels = re.findall(r"\[(.*?)\]", Path(filename).read_text())
+    labels = re.findall(r"\[(.*?)]", Path(filename).read_text())
 
     return [parse_button(label) for label in labels]
 
