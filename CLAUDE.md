@@ -19,6 +19,10 @@ uv run ruff check --fix . && uv run ruff format .
 uv run ty check                    # types; run before reporting, ruff does not check them
 ```
 
+When the PyCharm MCP tools are connected, also run `get_file_problems` on each file
+you changed and clear what it reports: its inspections catch things ruff and ty accept
+(mutable defaults, shadowed names, redundant regex escapes).
+
 ## Fetching puzzles
 
 The session cookie is `AOC_SESSION` in the git-ignored `.env` (see `.env.example`).
