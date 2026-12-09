@@ -22,6 +22,7 @@ uv run pytest
 ruff check --fix --unsafe-fixes .
 ruff format .
 ty check
+complexipy src
 ```
 
 # Previous years

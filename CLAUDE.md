@@ -17,6 +17,7 @@ uv run pytest                      # all days; prints the answers
 uv run pytest tests/test_day_1.py  # one day
 uv run ruff check --fix . && uv run ruff format .
 uv run ty check                    # types; run before reporting, ruff does not check them
+uv run complexipy src              # cognitive complexity; keep every function at 15 or below
 ```
 
 When the PyCharm MCP tools are connected, also run `get_file_problems` on each file
