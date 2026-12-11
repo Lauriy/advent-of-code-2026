@@ -1,7 +1,11 @@
 from pathlib import Path
 
 ITEM_NUMBER = 2026
+# add, value, operator, limit. A line either adds value or computes value - acc,
+# and runs only when the accumulator compares that way with the limit; with no
+# condition, the operator and limit are both None.
 type Instruction = tuple[bool, int, str | None, int | None]
+# A run of allowed values, both ends included.
 type Interval = tuple[int, int]
 
 
@@ -46,8 +50,8 @@ def step(acc: int, instruction: Instruction) -> int:
 
 
 def run(program: list[Instruction], start: int) -> int:
-    # One pass, top to bottom: the conditionals read the accumulator as the
-    # previous instruction left it, so there is nothing to search.
+    # Run the lines once, top to bottom. A condition looks at the accumulator as
+    # it happens to stand at that moment, so there is only ever one path.
     acc = start
 
     for instruction in program:
@@ -61,6 +65,7 @@ def clip(
 ) -> list[Interval]:
     clipped: list[Interval] = []
 
+    # Keep only the part of each range that lies between low and high.
     for begin, end in intervals:
         inside = (
             begin if low is None else max(begin, low),
@@ -75,6 +80,7 @@ def clip(
 def merge(intervals: list[Interval]) -> list[Interval]:
     merged: list[Interval] = []
 
+    # Join ranges that touch or overlap, so the list stays as short as possible.
     for begin, end in sorted(intervals):
         if merged and begin <= merged[-1][1] + 1:
             merged[-1] = (merged[-1][0], max(merged[-1][1], end))
@@ -85,17 +91,20 @@ def merge(intervals: list[Interval]) -> list[Interval]:
 
 
 def shift(intervals: list[Interval], delta: int) -> list[Interval]:
+    # Move every range along by delta.
     return [(begin + delta, end + delta) for begin, end in intervals]
 
 
 def reflect(intervals: list[Interval], base: int) -> list[Interval]:
+    # Flip every range around base, so each value x becomes base - x.
     return [(base - end, base - begin) for begin, end in reversed(intervals)]
 
 
 def preimage(intervals: list[Interval], instruction: Instruction) -> list[Interval]:
-    # Both instructions are bijections on the branch they take, so pulling the
-    # wanted acc values back through one line is exact: the branch that fired
-    # maps them one way, the branch that skipped maps them as the identity.
+    # Work out which values just before this line could end up as one of the
+    # values we are watching for just after it. Try both stories: if the line
+    # ran, undo its arithmetic; if it was skipped, the value came through
+    # untouched. Then drop whatever the line's own condition rules out.
     adds, value, operator, limit = instruction
     if operator is None or limit is None:
         return shift(intervals, -value) if adds else reflect(intervals, value)
@@ -125,9 +134,10 @@ def solve_first(file_name: str) -> int:
 
 
 def solve_second(file_name: str) -> int:
-    # Walk the program backwards from the item number. Each step leaves a union
-    # of integer ranges, and the count is their total width, so no location ID
-    # ever has to be visited one at a time.
+    # Start from the item number and walk the program backwards, keeping every
+    # location ID that still reaches it. Those pile up into ranges rather than
+    # single numbers, so the answer is how many integers the ranges hold between
+    # them; no location ID is ever tried on its own.
     intervals: list[Interval] = [(ITEM_NUMBER, ITEM_NUMBER)]
 
     for instruction in reversed(read_input(file_name)):
