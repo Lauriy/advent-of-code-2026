@@ -1,5 +1,7 @@
 # AoC 2026
 
+All twelve days solved. `uv run pytest` prints every accepted answer.
+
 # Setup
 ```shell
 uv venv
@@ -19,10 +21,10 @@ uv run pytest
 
 # Linting
 ```shell
-ruff check --fix --unsafe-fixes .
-ruff format .
-ty check
-complexipy src
+uv run ruff check --fix .
+uv run ruff format .
+uv run ty check
+uv run complexipy src
 ```
 
 # Previous years

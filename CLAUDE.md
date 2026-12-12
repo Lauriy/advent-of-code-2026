@@ -22,7 +22,8 @@ uv run complexipy src              # cognitive complexity; keep every function a
 
 When the PyCharm MCP tools are connected, also run `get_file_problems` on each file
 you changed and clear what it reports: its inspections catch things ruff and ty accept
-(mutable defaults, shadowed names, redundant regex escapes).
+(mutable defaults, shadowed names, redundant regex escapes). Pass `errorsOnly false`;
+the default reports errors only and hides warnings.
 
 ## Fetching puzzles
 
