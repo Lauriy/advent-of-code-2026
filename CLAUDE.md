@@ -50,7 +50,8 @@ Accepted answers appear on the page as `Your puzzle answer was <code>...</code>`
 4. Add a real-input test only once the page shows its answer as accepted; no
    commented-out tests (ruff ERA001 rejects them).
 5. Before committing day N, set `version` in `pyproject.toml` to `0.0.N` and run
-   `uv lock` so `uv.lock` matches.
+   `uv lock` so `uv.lock` matches. Once the last day is solved, release the year
+   as `1.0.0`.
 6. Commit only when asked. One commit per day: `Solve day N`.
 
 Before reporting a real-input answer, confirm it with an independent brute force
